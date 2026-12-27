@@ -27,7 +27,7 @@ const app = new App({
 (async () => {
     app.event("reaction_added", async ({ event, client }) => {
         if (
-            event.reaction === "air_quotes" &&
+            event.reaction === "quoted" &&
             event.item.channel === process.env.CHANNEL_ID &&
             event.item.type === "message"
         ) {
@@ -42,6 +42,12 @@ const app = new App({
                 result.messages?.[0]?.text !== undefined &&
                 result.messages?.[0]?.user !== undefined
             ) {
+                await client.reactions.add({
+                    channel: event.item.channel,
+                    timestamp: event.item.ts,
+                    name: "quoted-check",
+                });
+                
                 const username = await client.users.info({
                     user: result.messages[0].user,
                 });
