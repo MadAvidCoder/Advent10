@@ -17,7 +17,7 @@ notebook.on("child_added", function (snapshot) {
 
   const pre = document.createElement("pre");
   const element = document.createElement("p");
-  element.textContent = snapshot.val().message + "   ";
+  element.textContent = "“" + snapshot.val().message + "”   ";
 
   const italel = document.createElement("em");
   const boldel = document.createElement("strong");
@@ -25,5 +25,5 @@ notebook.on("child_added", function (snapshot) {
   boldel.appendChild(italel);
   element.appendChild(boldel);
   pre.appendChild(element);
-  document.getElementById("quotes").appendChild(pre);
+  document.getElementById("quotes").prepend(pre);
 });

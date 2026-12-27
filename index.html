@@ -7,11 +7,47 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script src="script.js"></script>
+    <style>
+      p {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-color: antiquewhite;
+      }
+    </style>
   </head>
   <body>
-    <h1>Classic Quotes from my Channel</h1>
-    <p id="counter">0 quotes so far!</p>
+    <h1
+      style="
+        font-family: &quot;Segoe UI&quot;, Tahoma, Geneva, Verdana, sans-serif;
+      "
+    >
+      Classic Quotes from my Channel
+    </h1>
+    <hr />
+    <h3
+      style="
+        font-family: &quot;Segoe UI&quot;, Tahoma, Geneva, Verdana, sans-serif;
+      "
+      id="counter"
+    >
+      0 quotes so far!
+    </h3>
+
+    <div style="overflow: auto; height: 350px" id="quotes"></div>
     <br />
-    <div id="quotes"></div>
+    <hr />
+    <h3
+      style="
+        font-family: &quot;Segoe UI&quot;, Tahoma, Geneva, Verdana, sans-serif;
+      "
+      id="counter"
+    >
+      Go react to a message with :quoted: in
+      <a href="https://hackclub.enterprise.slack.com/archives/C0CTYK4A3EV"
+        >#gingerbread-bakery</a
+      >
+      to add it to the list!
+    </h3>
   </body>
 </html>
