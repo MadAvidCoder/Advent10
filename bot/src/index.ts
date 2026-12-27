@@ -9,13 +9,19 @@ const app = new App({
 });
 
 (async () => {
-    app.event("reaction_added", async ({ event }) => {
+    app.event("reaction_added", async ({ event, client }) => {
         if (
             event.reaction === "air_quotes" &&
             event.item.channel === process.env.CHANNEL_ID &&
             event.item.type === "message"
         ) {
-            app.logger.info(`${event.item.ts}`);
+            const result = await client.conversations.history({
+                channel: event.item.channel,
+                latest: event.item.ts,
+                inclusive: true,
+                limit: 1,
+            });
+            app.logger.info(result.messages?.[0]?.text ?? "No message found");
         }
     });
 
