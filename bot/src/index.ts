@@ -9,6 +9,16 @@ const app = new App({
 });
 
 (async () => {
+    app.event("reaction_added", async ({ event }) => {
+        if (
+            event.reaction === "air_quotes" &&
+            event.item.channel === process.env.CHANNEL_ID &&
+            event.item.type === "message"
+        ) {
+            app.logger.info(`${event.item.ts}`);
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
     app.logger.info("Quotebot service running");
 })();
